@@ -1,18 +1,18 @@
 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
     @foreach($doctors as $index => $doctor)
-        <div class="group relative bg-white rounded-2xl border border-gray-100 hover:border-blue-200 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 animate-float overflow-hidden" style="animation-delay: {{ $index * 0.1 }}s;">
+        <div class="group relative bg-white rounded-2xl border border-gray-100 hover:border-secondary hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 animate-float overflow-hidden" style="animation-delay: {{ $index * 0.1 }}s;">
             <!-- Background Pattern -->
-            <div class="absolute inset-0 bg-gradient-to-br from-blue-50/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
             <!-- Content -->
             <div class="relative p-6">
                 <!-- Doctor Photo -->
                 <div class="relative mb-6">
-                    <div class="w-24 h-24 mx-auto bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-500">
+                    <div class="w-24 h-24 mx-auto bg-gradient-to-br from-primary/20 to-primary/30 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-500">
                         @if($doctor->foto || $doctor->gambar)
                             <img src="{{ asset('storage/' . ($doctor->foto ?: $doctor->gambar)) }}" alt="{{ $doctor->nama }}" class="w-full h-full rounded-full object-cover">
                         @else
-                            <svg class="w-12 h-12 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-12 h-12 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                             </svg>
                         @endif
@@ -28,7 +28,7 @@
                 <!-- Doctor Info -->
                 <div class="text-center mb-6">
                     <h3 class="text-xl font-bold text-gray-900 font-['Poppins'] mb-2">{{ $doctor->nama }}</h3>
-                    <div class="inline-flex items-center px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold mb-3">
+                    <div class="inline-flex items-center px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-semibold mb-3">
                         <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
                         </svg>

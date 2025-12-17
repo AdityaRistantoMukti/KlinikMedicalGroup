@@ -5,7 +5,7 @@
                 <h2 class="text-2xl font-bold text-gray-900">{{ $isEditing ? 'Edit Dokter' : 'Tambah Dokter Baru' }}</h2>
                 <p class="text-gray-600 mt-1">{{ $isEditing ? 'Perbarui informasi dokter' : 'Masukkan informasi dokter baru' }}</p>
             </div>
-            <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full flex items-center justify-center">
+            <div class="w-12 h-12 bg-gradient-to-r from-secondary to-indigo-500 rounded-full flex items-center justify-center">
                 <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                 </svg>
@@ -17,17 +17,17 @@
             <div class="grid md:grid-cols-2 gap-6">
                 <div class="space-y-2">
                     <label class="block text-sm font-semibold text-gray-700">Nama Lengkap</label>
-                    <input type="text" wire:model="nama" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" placeholder="Masukkan nama dokter" required>
+                    <input type="text" wire:model="nama" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200" placeholder="Masukkan nama dokter" required>
                     @error('nama') <span class="text-red-500 text-sm flex items-center mt-1"><svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>{{ $message }}</span> @enderror
                 </div>
                 <div class="space-y-2">
                     <label class="block text-sm font-semibold text-gray-700">Spesialisasi</label>
-                    <input type="text" wire:model="spesialisasi" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" placeholder="Contoh: Spesialis Jantung" required>
+                    <input type="text" wire:model="spesialisasi" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200" placeholder="Contoh: Spesialis Jantung" required>
                     @error('spesialisasi') <span class="text-red-500 text-sm flex items-center mt-1"><svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>{{ $message }}</span> @enderror
                 </div>
                 <div class="space-y-2">
                     <label class="block text-sm font-semibold text-gray-700">Nomor Telepon</label>
-                    <input type="text" wire:model="no_telepon" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" placeholder="Contoh: 081234567890">
+                    <input type="text" wire:model="no_telepon" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200" placeholder="Contoh: 081234567890">
                     @error('no_telepon') <span class="text-red-500 text-sm flex items-center mt-1"><svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>{{ $message }}</span> @enderror
                 </div>
                 <div class="space-y-2 md:col-span-2">
@@ -47,13 +47,13 @@
                             <div class="p-3 bg-gray-50 rounded-lg">
                                 <div class="flex items-center justify-between">
                                     <div class="flex items-center">
-                                        <input type="checkbox" wire:model="selected_days" value="{{ $key }}" id="day-{{ $key }}" class="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                        <input type="checkbox" wire:model="selected_days" value="{{ $key }}" id="day-{{ $key }}" class="rounded border-gray-300 text-primary shadow-sm focus:border-primary focus:ring-primary">
                                         <label for="day-{{ $key }}" class="ml-2 text-sm font-medium text-gray-700">{{ $day }}</label>
                                     </div>
                                     <div class="flex items-center space-x-2">
-                                        <input type="time" wire:model.lazy="operating_hours.{{ $key }}.start" class="rounded border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                        <input type="time" wire:model.lazy="operating_hours.{{ $key }}.start" class="rounded border-gray-300 shadow-sm focus:border-primary focus:ring-primary">
                                         <span class="text-sm text-gray-600">-</span>
-                                        <input type="time" wire:model.lazy="operating_hours.{{ $key }}.end" class="rounded border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                        <input type="time" wire:model.lazy="operating_hours.{{ $key }}.end" class="rounded border-gray-300 shadow-sm focus:border-primary focus:ring-primary">
                                     </div>
                                 </div>
                             </div>
@@ -62,12 +62,12 @@
                 </div>
                 <div class="space-y-2 md:col-span-2">
                     <label class="block text-sm font-semibold text-gray-700">Deskripsi</label>
-                    <textarea wire:model="deskripsi" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" placeholder="Deskripsi singkat tentang dokter"></textarea>
+                    <textarea wire:model="deskripsi" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200" placeholder="Deskripsi singkat tentang dokter"></textarea>
                 </div>
                 <div class="space-y-2">
                     <label class="block text-sm font-semibold text-gray-700">Foto Profil</label>
                     <div class="relative">
-                        <input type="file" wire:model.lazy="foto" accept="image/*" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 file:mr-4 file:py-2 file:px-4 file:rounded-l-xl file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                        <input type="file" wire:model.lazy="foto" accept="image/*" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 file:mr-4 file:py-2 file:px-4 file:rounded-l-xl file:border-0 file:text-sm file:font-semibold file:bg-primary/10 file:text-primary hover:file:bg-primary/20">
                         <div class="absolute right-3 top-3 text-gray-400">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
@@ -90,7 +90,7 @@
                 </div>
             </div>
             <div class="flex justify-end space-x-4 pt-6 border-t border-gray-200">
-                <button type="submit" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                <button type="submit" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-primary to-indigo-600 text-white font-semibold rounded-xl hover:from-primary/80 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                     </svg>
@@ -130,7 +130,7 @@
                         </div>
                         <p class="text-gray-700 mb-6">{{ $isEditing ? 'Dokter berhasil diperbarui.' : 'Dokter berhasil ditambahkan.' }}</p>
                         <div class="flex justify-end">
-                            <button wire:click="closeModal" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors duration-200">
+                            <button wire:click="closeModal" class="bg-secondary hover:bg-secondary/80 text-white px-4 py-2 rounded-lg transition-colors duration-200">
                                 OK
                             </button>
                         </div>
@@ -163,7 +163,7 @@
                                     @if($doctor->foto || $doctor->gambar)
                                         <img src="{{ asset('storage/' . ($doctor->foto ?: $doctor->gambar)) }}" alt="{{ $doctor->nama }}" class="w-10 h-10 rounded-full object-cover mr-3">
                                     @else
-                                        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 flex items-center justify-center mr-3">
+                                        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-secondary to-indigo-500 flex items-center justify-center mr-3">
                                             <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
                                                 <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
                                             </svg>
@@ -178,7 +178,7 @@
                                 </div>
                             </td>
                             <td class="py-4 px-4">
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-primary/10 text-primary">
                                     {{ $doctor->spesialisasi }}
                                 </span>
                             </td>

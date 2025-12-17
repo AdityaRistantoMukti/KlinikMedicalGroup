@@ -17,6 +17,18 @@ class ClinicProfile extends Model
     ];
 
     protected $casts = [
-        'operating_hours' => 'array',
+        // 'operating_hours' => 'array', // Commented out for MySQL compatibility
     ];
+
+    // Accessor for operating_hours
+    public function getOperatingHoursAttribute($value)
+    {
+        return json_decode($value, true) ?? [];
+    }
+
+    // Mutator for operating_hours
+    public function setOperatingHoursAttribute($value)
+    {
+        $this->attributes['operating_hours'] = json_encode($value);
+    }
 }

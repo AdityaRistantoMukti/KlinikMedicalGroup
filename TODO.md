@@ -1,0 +1,5 @@
+- [x] Update CSS for uniform grid with equal card heights
+- [x] Remove cursor-pointer from card container and add to "Lihat Detail" button
+- [x] Remove the icon from certificate card header
+- [x] Make content flexible within cards (set fixed image height with object-fit cover)
+- [x] Update blade template accordingly

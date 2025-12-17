@@ -22,6 +22,11 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
-        $this->call(ClinicSeeder::class);
+        $this->call(DoctorSeeder::class);
+        $this->call(MedicineSeeder::class);
+        $this->call(BoutiqueSeeder::class);
+        $this->call(FacilitiesSeeder::class);
+        $this->call(CertificatesSeeder::class);
+        $this->call(LandingPageSettingsSeeder::class);
     }
 }

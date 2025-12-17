@@ -11,9 +11,11 @@ class Services extends Component
     {
         // Gunakan data dummy karena tabel services tidak ada di database
         $services = collect([
-            (object) ['name' => 'Konsultasi Umum', 'description' => 'Layanan konsultasi kesehatan umum untuk semua keluarga.', 'price' => 50000],
-            (object) ['name' => 'Pemeriksaan Khusus', 'description' => 'Pemeriksaan kesehatan spesialis sesuai kebutuhan.', 'price' => 100000],
-            (object) ['name' => 'Vaksinasi', 'description' => 'Layanan vaksinasi untuk mencegah berbagai penyakit.', 'price' => 75000],
+            (object) ['name' => 'BPJS', 'description' => 'Layanan kesehatan dengan BPJS untuk masyarakat Indonesia dengan akses mudah dan terjangkau.', 'price' => null],
+            (object) ['name' => 'Inhealth', 'description' => 'Asuransi kesehatan Inhealth untuk perlindungan kesehatan komprehensif dan tenang.', 'price' => null],
+            (object) ['name' => 'Dokter Umum', 'description' => 'Konsultasi dengan dokter umum untuk kesehatan primer dan pencegahan penyakit.', 'price' => null],
+            (object) ['name' => 'Dokter Gigi', 'description' => 'Perawatan gigi dan mulut oleh dokter spesialis gigi untuk senyum sehat.', 'price' => null],
+            (object) ['name' => 'Laboratorium', 'description' => 'Pemeriksaan laboratorium untuk diagnosis akurat dan pemantauan kesehatan.', 'price' => null],
         ]);
         return view('livewire.services', compact('services'));
     }

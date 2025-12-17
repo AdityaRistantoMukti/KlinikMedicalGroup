@@ -17,3 +17,15 @@ Route::get('/admin/medicines', function () {
 Route::get('/admin/clinic', function () {
     return view('admin.clinic');
 })->name('admin.clinic');
+
+Route::get('/admin/facilities', function () {
+    return view('admin.facilities');
+})->name('admin.facilities');
+
+Route::get('/admin/certificates', function () {
+    return view('admin.certificates');
+})->name('admin.certificates');
+
+Route::get('/admin/landing-page', function () {
+    return view('admin.landing-page');
+})->name('admin.landing-page');
